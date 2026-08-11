@@ -1,0 +1,337 @@
+% בסיס למסמך אקדמי רגיל, גודל גופן 12pt
+\documentclass[12pt]{article}
+
+% ==============================
+% --- שפות ופונטים ---
+% ==============================
+\usepackage{fontspec} % מאפשר שימוש בפונטים של המערכת (דורש XeLaTeX / LuaLaTeX)
+\usepackage{amsmath,amssymb} % הרחבות מתמטיות (סימנים, נוסחאות וכו')
+\usepackage[most]{tcolorbox} % חבילה למסגרות צבעוניות עם המון אפשרויות
+
+\usepackage{polyglossia} % תמיכה בשפות רבות (כולל עברית)
+
+% ==============================
+% --- עיצוב עמוד ---
+% ==============================
+\usepackage[top=2cm,bottom=2cm,left=2.5cm,right=2cm]{geometry}
+\usepackage[hidelinks]{hyperref} % קישורים בלי מסגרות צבעוניות
+\usepackage{titlesec} % שליטה על כותרות
+\usepackage{array} % טבלאות משופרות
+\usepackage{enumitem} % שליטה על מרווחי רשימות
+
+\usepackage{bidi}
+\setmainlanguage{hebrew} % קובע שהשפה הראשית במסמך היא עברית
+\setotherlanguage{english} % מוסיף תמיכה באנגלית
+\newfontfamily\hebrewfont[Script=Hebrew]{David CLM} % הפונט העברי הראשי
+\newfontfamily\hebrewfonttt[Script=Hebrew]{Courier New} % פונט מונוספייס לעברית
+\newfontfamily\bulletfont{Times New Roman} % שימושי ל־bullet באנגלית
+
+
+% מתמטיקה
+
+% ==============================
+% --- עיצוב תוכן עניינים ---
+% ==============================
+\usepackage{tocloft} 
+\setlength{\cftbeforesecskip}{5pt} 
+\setlength{\cftbeforesubsecskip}{3pt} 
+
+% ==============================
+% --- עיצוב כותרות ---
+% ==============================
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{\thesubsubsection}{1em}{}
+
+% ==============================
+% --- ריווח פסקאות ---
+% ==============================
+\setlength{\parskip}{6pt} % מוסיף רווח בין פסקאות
+\setlength{\parindent}{0pt} % מבטל הזחה בתחילת פסקה
+
+
+% ==============================
+% --- צבעים מותאמים אישית ---
+% ==============================
+\usepackage{xcolor}
+\definecolor{pastelblue}{RGB}{203, 238, 243}   % כחול פסטלי בהיר
+\definecolor{pastelyellow}{RGB}{255, 255, 204} % צהוב פסטלי בהיר
+\definecolor{pastelpink}{RGB}{255, 229, 236}   % ורוד פסטלי בהיר
+\definecolor{pastelgreen}{RGB}{208,244,222}    % ירוק פסטלי בהיר
+
+\definecolor{olivepetal}{RGB}{163,163,128} 
+
+\definecolor{goldenclover}{RGB}{215,206,147} 
+
+\definecolor{articdaisy}{RGB}{239, 235, 206} 
+
+\definecolor{roseblush}{RGB}{216,164,143} 
+
+\definecolor{peachblossom}{RGB}{187,133,136} 
+% ==============================
+% --- מסגרות צבעוניות עם tcolorbox ---
+% ==============================
+% שימוש לדוגמה:
+% \begin{helperbox} תוכן \end{helperbox}
+% \begin{definitionboxwtitle}{הגדרה} תוכן \end{definitionboxwtitle}
+
+
+% תיבת helperbox: תיבת עזרה/הסבר
+\newtcolorbox{helperbox}{
+  colback=pastelpink!70,    % צבע רקע: ורוד פסטל רך (70%)
+  colframe=black!60,        % צבע מסגרת: שחור בהיר (60%)
+  boxrule=0.5pt,            % עובי קו המסגרת
+  arc=2mm,                  % פינות מעוגלות ברדיוס 2 מ"מ
+  left=6pt, right=6pt, top=6pt, bottom=6pt, % ריווחים פנימיים מהטקסט למסגרת
+}
+
+% תיבת definitionbox: הגדרה/מושג
+\newtcolorbox{definitionbox}{
+  colback=goldenclover!70,    % רקע כחול פסטל עדין
+  colframe=black!60,        % מסגרת שחורה בהירה
+  boxrule=0.5pt,            % עובי המסגרת
+  arc=2mm,                  % פינות מעוגלות
+  left=6pt, right=6pt, top=6pt, bottom=6pt,
+}
+
+%  definitionbox: כמו
+% אבל עם כותרת
+\newtcolorbox{definitionboxwtitle}[1]{ % [1] = פרמטר אחד (הכותרת)
+title=#1,                  % הצגת הכותרת
+  colback=articdaisy!70,   % צבע רקע
+  colframe=black!60,       % מסגרת
+  boxrule=0.5pt,           % עובי קו מסגרת
+  arc=2mm,                 % פינות מעוגלות
+  left=6pt, right=6pt, top=6pt, bottom=6pt,
+  coltitle=black,          % צבע טקסט של הכותרת
+  colbacktitle=articdaisy!120, % צבע רקע שורת הכותרת
+  fonttitle=\bfseries\large % סגנון טקסט כותרת: מודגש וגדול
+}
+
+% תיבת theorembox: משפט מתמטי
+\newtcolorbox{theorembox}{
+  colback=roseblush!70,   % רקע ירקרק
+  colframe=black!60,        % מסגרת שחורה בהירה
+  boxrule=0.5pt,
+  arc=2mm,
+  left=6pt, right=6pt, top=6pt, bottom=6pt,
+  fonttitle=\bfseries,      % אם תוסיפי כותרת בעתיד – תהיה מודגשת
+}
+
+% תיבת conclusionbox: מסקנה
+\newtcolorbox{conclusionbox}{
+  colback=peachblossom!70,  % רקע צהוב רך
+  colframe=black!60,        % מסגרת שחורה בהירה
+  boxrule=0.5pt,
+  arc=2mm,
+  left=6pt, right=6pt, top=6pt, bottom=6pt,
+  fonttitle=\bfseries,
+}
+
+% --- ציורים קטנים עם TikZ ---
+\usepackage{tikz}
+% חצי תקרה (ceil חצי)
+\newcommand{\halfceil}{\tikz[baseline={(0,-0.5ex)}] \draw[line width=0.4pt] (0,0) -- (0,1.2ex) -- (0.6ex,1.2ex);}
+% חצי תקרה הפוכה (right ceil חצי)
+\newcommand{\halfrceil}{\tikz[baseline={(0,-0.5ex)}] \draw[line width=0.4pt] (0.6ex,1.2ex) -- (0,1.2ex) -- (0,0);}
+
+% --- פרטי המסמך ---
+\title{תרגול חזרה - מושגי יסוד}
+\author{תמר זוהר}
+
+\begin{document}
+\maketitle
+\newpage
+
+%\setcounter{tocdepth}{1} % רמת עומק התוכן (1 = עד סעיפים)
+\vspace*{2cm}
+\renewcommand{\contentsname}{\centering תוכן עניינים}% שם מותאם לתוכן עניינים
+\setlength{\cftbeforesecskip}{1.5em} % רווח לפני סעיפים בתוכן עניינים
+\renewcommand{\cftsecfont}{\normalfont\large}% עיצוב סעיפים בתוכן עניינים
+\renewcommand{\cftsecpagefont}{\normalfont\large}% עיצוב מספרי עמודים בתוכן עניינים
+% Just below \tableofcontents:
+\addtocontents{toc}{\protect\vspace{1.5em}} % מוסיף רווח קטן לפני תוכן העניינים
+
+\tableofcontents
+
+\newpage
+
+\section{חזרונת}
+% --- דוגמאות למסגרות ---
+\subsection{טענת עזר}
+\begin{helperbox}
+זוהי תיבת עזרה לדוגמה
+\end{helperbox}
+
+\begin{helperbox}
+זוהי תיבת עזרה לדוגמה
+\end{helperbox}
+
+\begin{helperbox}
+זוהי תיבת עזרה לדוגמה
+\end{helperbox}
+
+\begin{helperbox}
+זוהי תיבת עזרה לדוגמה
+\end{helperbox}
+
+\subsection{הגדרות}
+\subsubsection{בלי כותרת}
+\begin{definitionbox}
+הגדרה
+\end{definitionbox}
+\subsubsection{עם כותרת}
+\begin{definitionboxwtitle}{הגדרה}
+זוהי תיבת הגדרה עם כותרת
+\end{definitionboxwtitle}
+\subsection{משפט}
+\begin{theorembox}
+זהו משפט לדוגמה
+\end{theorembox}
+\subsection{מסקנה}
+\begin{conclusionbox}
+זוהי מסקנה לדוגמה
+\end{conclusionbox}
+
+\newpage
+
+\section{תרגילים - מבחן לדוגמא}
+מועד ב' תשפ"ג  (אודיסאה) \href{https://drive.google.com/drive/folders/1NPwkr0GWIj7Quz8OU0tkuICxPuwq2d7p}{(קישור לתענוג הזה)}
+
+\subsection{שאלה 1}
+יהי $n\in\mathbf{N}$. נסמן $A=\{1,2,...,n\}$ ותהי $B\subseteq{P(A)}$ (כלומר, $B$ היא קבוצה של תתי-קבוצות של $A$).
+נתון כי אין ב-$B$ שתי תתי קבוצות של $A$ שהן זרות.
+הוכיחו כי: $|B|\leq2^{n-1}$.
+\newline
+\textit{רמז: ניתן להיעזר בעובדה כי לכל קבוצה $D\subseteq A$ מתקיים כי $D\cap D^{C}=\phi$.}
+
+\begin{helperbox}
+    
+\textbf{אינטואיציה:}
+איך לא נבהלים?
+\newline
+ננסה לעבור לאט לאט על הנתונים.
+\newline
+\newline
+קודם כל- נבין מאיפה לעזאזל הגיע ה-$2^n$ הזה.
+\newline
+כפי שראיתם בהרצאה - $P(A)=2^{|A|}$, ולכן $P(A)=2^n$.
+\newline
+למה? כי בכל פעם אנחנו עושים "סלקציה": לכל איבר בקבוצה, או שניתן לו להישאר לעבוד בשבילנו או שנשלח אותו לגז.
+\newline
+מהי המשמעות של $2^{n-1}$?
+\newline
+המשמעות היא שאני מתייחסת לקבוצה בגודל $n-1$. כלומר - הוצאתי לגלות איבר מהקבוצה!
+\newline \textit{(סליחה על כל הדיבורים על ההיסטוריה של עם ישראל, מקווה שזה יעזור לכם לזכור את השיטה)}
+
+נתון לי $n$ כלשהו. כדי לבחור מספר מספיק גדול בשביל להבין את הקטע אבל לא למות מרוב חישובים, אבחר ב-$n=4$.
+עבורו, מתקיים:
+\[ A= \{1,2,3,4 \} \]
+נרצה למצוא את ה-$B$ המקסימלית האפשרית.
+ברור לנו (הצדיקו לעצמכם) כי בגלל ש-$n>2$, אז קיימים לנו יותר משני איברים בקבוצה.
+\newline
+\textit{ולעצלנים מבינינו - למה באמת? כי אם אנחנו בוחרים את החתך המינימלי - שהוא איבר אחד ויחיד שנמצא בכל קבוצה, אז יש לי לפחות 3 אופציות שונות ב-$A$ "לצוות" לו, כך שלא יהיה בודד :)}
+\newline
+נניח כי האיבר שנמצא בחיתוך הוא 1. אזי:
+\[ B \cap \{\{1\}, \{2\}, \{3\}, \{4\} \} = \{1\}\] 
+עבור בנייה מקסימלית של הקבוצה, ננסה להשתמש בתחושת הבטן שלנו.\newline
+מכיוון שכנראה שאין לנו תחושת בטן, נבחר לנסות לחבר את כל מה שחשבנו עליו ולקוות לטוב.
+\newline
+\end{helperbox}
+\textbf{פתרון:}
+\newline
+תהי $B$ כנ"ל.
+אזי, לכל $a \neq a' \in A$ מתקיים כי $\{a\}\cap\{a'\}=\phi$, ולכן - בפרט לא נוכל לבחור $\{a\} \in B \wedge \{a'\} \in B$.
+\newline
+כלומר, כדי שלא יהיו לנו 2 קבוצות זרות, עלינו "לבחור איבר" שיהיה בכל קבוצה ב-$B$.
+\newline
+לכן- נקבע איזשהו $a \in A$ כך שיהיה שייך לכל קבוצה ב-$B$.
+\newline
+כלומר, מתקיים:
+\[ \forall D\in B\  ,\  \{a\} \cap D= \{a \}  \]
+לכן,
+\[ \forall D \in B\ ,\ \exists C\in P(A\backslash\{a\})\ s.t. \ D=C\cup\{a\} \]
+ולכן מספר הקבוצות המקסימלי ב-$B$ הוא מספר הקבוצות ב-$P(A\backslash\{a\})$.
+ב-$A\backslash\{a\}$ יש $n-1$ איברים, ולכן $|P(A\backslash\{a\})|=2^{n-1}$.
+\newline
+כלומר, מספר האיברים המקסימלי ב-$B$ הוא $2^{n-1}$.
+\newline מש"ל.
+
+\newpage
+\subsection{שאלה 2}
+נגדיר על $\mathbb{R}^2$ יחס שקילות $\sim$ ע"י: $(x,y) \sim (z,w)$ אמ"מ $xy=zw$.
+\newline
+א. הוכיחו כי $\sim$ אכן יחס שקילות.
+\newline
+ב. הוכיחו/הפריכו: אם $(x,b)\sim(5,0)$ אזי $b=0$.
+\newline
+ג. נגדיר $T\subseteq \mathbb{R}^2$ ע"י: $T=\{(t,t^2)\ |\ t\in\mathbb{R}\}$.\newline
+הוכיחו כי $T$ מכילה בדיוק איבר אחד מכל מחלקת שקילות.
+
+\begin{helperbox}
+\textbf{אינטואיציה:}
+\newline
+נניח מטעמי נוחות ש-$x,y,z,w\in\mathbb{R}\backslash\{0\}$ מקיימים את הנתון. אזי:
+\[ xy=zw \iff x=\frac{zw}y \iff \frac{x}z=\frac{w}y \]
+\end{helperbox}
+\textbf{פתרון:}
+\newline
+\textbf{א.}
+נוכיח כי $\sim$ הוא אכן יחס שקילות, לפי הגדרה.\newline
+עלינו להראות רפלקסיביות, סימטריות וטרנזיטיביות.\newline
+\textit{(1) רפלקסיביות}
+\begin{helperbox}
+איך נזכור מהי רפלקסיביות?\newline
+כשאומרים לנו את המילה "רפלקסיביות" ,התגובה הראשונית היא להיבהל. אני נבהלת $\Leftarrow$ אני$\Leftarrow$ עם עצמי!
+\end{helperbox}
+יהיו $x,y\in \mathbb{R}$.
+אזי, מתקיים:
+\[ xy=xy \ \Rightarrow \ (x,y)\sim(x,y) \]
+כנדרש.
+\newline
+\textit{(2) סימטריות}
+\newline
+יהיו $x,y\in \mathbb{R}$.
+מקומוטטיביות הכפל ב-$\mathbb{R}$, בפרט מתקיים כי $xy=yx$.
+לכן, מהגדרת $\sim$: $(x,y)\sim(y,x)$, כנדרש.
+
+\textit{(3) טרנזיטיביות}
+\newline
+יהיו $x_1,y_1,x_2,y_2,x_3,y_3\in \mathbb{R}$ כך ש-$(x_1,y_1)\sim(x_2,y_2)\ ,\ (x_2,y_2)\sim(x_3,y_3) $.\newline
+עלינו להוכיח כי: $(x_1,y_1)\sim(x_3,y_3)$.
+
+נפצל למקרים:\newline
+1. $z=0$
+אזי:
+\[xy=yz \ \Rightarrow \ x\cdot y=y\cdot 0\]
+\[xz=\frac{x}{y}\cdot\frac{y}{z}\]
+
+\[ x_1y_1=x_2y_2 \ ,\ x_2y_2=x_3y_3 \ \Rightarrow \ x_1y_1=x_3y_3 \]
+לכן: $(x_1,y_1)\sim(x_3,y_3)$.
+\newline
+פה כבר אמרו לי שזה לא מועד א, עצכם הסליחה!
+\newline
+
+\newpage
+קנטור שרדר ברנשטיין
+חח"ע על לשני הכיוונים, אז העוצמה שווה
+
+7 שאלות
+אחת בונוס קשה
+
+צריך להוכיח למה כלשהי, כנראה על חתכי דדיקנד
+
+לסדר עוצמות לפי סדר
+
+שאלה על דדיקנד עם מינוס A ו-0*
+אוריאן מנחשת שזה קשור לאם ורק אם
+לדעת להגדיר A+B ו-(-A)
+
+לדעת הגדרות של כל סוגי היחסים שלמדו
+לא יהיה מחלקת שקילות
+
+למלא טבלת אמת
+
+
+
+\end{document}
