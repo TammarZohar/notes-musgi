@@ -19,26 +19,25 @@
 \usepackage{array} % טבלאות משופרות
 \usepackage{enumitem} % שליטה על מרווחי רשימות
 
-\setmainlanguage{english}
-\setotherlanguage{hebrew}
-\setmainfont[
-    Scale=1.05
-]{TeX Gyre Pagella}
-% \usepackage{tocloft}
-% \setlength{\cftbeforesecskip}{5pt}
-% \setlength{\cftbeforesubsecskip}{3pt}
+\setmainlanguage{hebrew}
+\setotherlanguage{english}
+
 \newfontfamily\hebrewfont[
     Script=Hebrew,
     Language=Hebrew,
     Scale=1.08
-]{David CLM}
+]{DejaVu Sans}
+
+\newfontfamily\englishfont[
+    Scale=1.05
+]{TeX Gyre Pagella}
 
 \newfontfamily\hebrewfonttt[
-    Script=Hebrew
+    Script=Hebrew,
+    Language=Hebrew
 ]{DejaVu Sans Mono}
 
 \newfontfamily\bulletfont{TeX Gyre Termes}
-
 
 % מתמטיקה
 
@@ -168,46 +167,6 @@ title=#1,                  % הצגת הכותרת
 \tableofcontents
 
 \newpage
-
-\section{חזרונת}
-% --- דוגמאות למסגרות ---
-\subsection{טענת עזר}
-\begin{helperbox}
-זוהי תיבת עזרה לדוגמה
-\end{helperbox}
-
-\begin{helperbox}
-זוהי תיבת עזרה לדוגמה
-\end{helperbox}
-
-\begin{helperbox}
-זוהי תיבת עזרה לדוגמה
-\end{helperbox}
-
-\begin{helperbox}
-זוהי תיבת עזרה לדוגמה
-\end{helperbox}
-
-\subsection{הגדרות}
-\subsubsection{בלי כותרת}
-\begin{definitionbox}
-הגדרה
-\end{definitionbox}
-\subsubsection{עם כותרת}
-\begin{definitionboxwtitle}{הגדרה}
-זוהי תיבת הגדרה עם כותרת
-\end{definitionboxwtitle}
-\subsection{משפט}
-\begin{theorembox}
-זהו משפט לדוגמה
-\end{theorembox}
-\subsection{מסקנה}
-\begin{conclusionbox}
-זוהי מסקנה לדוגמה
-\end{conclusionbox}
-
-\newpage
-
 \section{תרגילים - מבחן לדוגמא}
 מועד ב' תשפ"ג  (אודיסאה) \href{https://drive.google.com/drive/folders/1NPwkr0GWIj7Quz8OU0tkuICxPuwq2d7p}{(קישור לתענוג הזה)}
 
