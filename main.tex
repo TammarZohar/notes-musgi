@@ -22,9 +22,21 @@
 \usepackage{bidi}
 \setmainlanguage{hebrew} % קובע שהשפה הראשית במסמך היא עברית
 \setotherlanguage{english} % מוסיף תמיכה באנגלית
-\newfontfamily\hebrewfont[Script=Hebrew]{David CLM} % הפונט העברי הראשי
-\newfontfamily\hebrewfonttt[Script=Hebrew]{Courier New} % פונט מונוספייס לעברית
-\newfontfamily\bulletfont{Times New Roman} % שימושי ל־bullet באנגלית
+\setmainfont[
+    Scale=1.05
+]{TeX Gyre Pagella}
+
+\newfontfamily\hebrewfont[
+    Script=Hebrew,
+    Language=Hebrew,
+    Scale=1.08
+]{David CLM}
+
+\newfontfamily\hebrewfonttt[
+    Script=Hebrew
+]{DejaVu Sans Mono}
+
+\newfontfamily\bulletfont{TeX Gyre Termes}
 
 
 % מתמטיקה
